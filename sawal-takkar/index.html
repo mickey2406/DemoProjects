@@ -205,7 +205,7 @@ function peerId(c,r){return 'sawal-takkar-'+c.toLowerCase()+'-'+r}
 function inviteLink(){return location.origin+location.pathname+'?room='+code}
 function setStatus(t){$('conn-status').textContent=t}
 
-const BROKERS=window.__MQTT_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const BROKERS=window.__MQTT_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker-cn.emqx.io:8084/mqtt'];
 let brokerIdx=0;
 function topic(r){return 'sawal-takkar-v1/'+code+'/'+r}
 function connectTransport(onReady){
