@@ -176,7 +176,7 @@ a{color:var(--acc)}
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const show=id=>{for(const s of['scr-home','scr-lobby','scr-gen','scr-game','scr-result'])$(s).classList.toggle('hide',s!==id)};
+const show=id=>{for(const s of['scr-home','scr-lobby','scr-gen','scr-game','scr-result'])$(s).classList.toggle('hide',s!==id);document.querySelector('h1').style.display=(id==='scr-game')?'none':'';document.querySelector('.sub').style.display=(id==='scr-game')?'none':''};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const beep=(f=660,d=0.09)=>{try{const a=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}};
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
